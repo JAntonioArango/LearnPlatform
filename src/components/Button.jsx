@@ -1,6 +1,6 @@
 function ButtonPrime() {
     return (
-        <button className="btn btn-primary">
+        <button className="btn-primary">
             Button Prime
         </button>
     )
@@ -9,7 +9,7 @@ function ButtonPrime() {
 
 function ButtonSecondary() {
     return (
-        <button className="btn btn-secondary">
+        <button className="btn-secondary">
             Button Secondary
         </button>
     )
@@ -18,7 +18,7 @@ function ButtonSecondary() {
 
 function ButtonImportant() {
     return (
-        <button className="btn btn-important" disabled>
+        <button className="btn-important">
             Button Important
         </button>
     )
