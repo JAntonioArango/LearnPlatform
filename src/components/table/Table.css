@@ -1,0 +1,72 @@
+/* ── Table ─────────────────────────────────────────────── */
+
+.table-wrapper {
+  padding: 32px 48px;
+  background-color: #FFFFFFFF;
+}
+
+.gray-row {
+  background-color: #f5f5f5;
+}
+
+.table-title {
+  text-align: left;
+  font-size: 32px;
+  font-weight: 700;
+  color: #171A1FFF;
+  margin: 0 0 16px 0;
+}
+
+.table-container {
+  border: 1px solid #DEE1E6FF !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.table-head-row {
+  background-color: #F3F4F6FF;
+}
+
+.table-head-cell {
+  font-size: 14px;
+  font-weight: 700 !important;
+  color: #171a1f12;
+}
+
+.table-body-row:last-child td,
+.table-body-row:last-child th {
+  border: 0;
+}
+
+.table-body-row:hover {
+  background-color: #FAFAFAFF;
+}
+
+.gray-row {
+  background-color: #F3F4F6FF;
+}
+
+.table-cell {
+  color: #565E6CFF !important;
+  padding: 16px !important;
+}
+
+.table-cell-bold {
+  font-weight: 700 !important;
+  color: #171A1FFF !important;
+  padding: 16px !important;
+}
+
+.table-cell-regular {
+  color: #171A1FFF !important;
+  padding: 16px !important;
+}
+
+.table-chip {
+  background-color: #EDE9FFFF !important;
+  color: #6355D8FF !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  border-radius: 14px !important;
+  height: 26px !important;
+}

@@ -1,0 +1,190 @@
+/* ── My Account ─────────────────────────────────────────── */
+
+.my-account {
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFFFF;
+}
+
+.my-account-top {
+  text-align: left;
+  display: flex;
+  gap: 48px;
+  padding: 32px 48px;
+  align-items: flex-start;
+}
+
+.my-account-view,
+.my-account-edit {
+  display: flex;
+  flex-direction: column;
+  width: 648px;
+}
+
+.my-account-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #171A1FFF;
+  margin: 0 0 20px 0;
+}
+
+.my-account-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.my-account-avatar {
+  background-color: #c1bbef;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.my-account-status {
+  font-size: 14px;
+  color: #9095A1FF;
+  margin: 4px 0 0 0;
+}
+
+.my-account-status--active {
+  color: #2EB56AFF;
+}
+
+.my-account-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.my-account-field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #171A1FFF;
+  margin: 0 0 2px 0;
+}
+
+.my-account-field-value {
+  font-size: 14px;
+  color: #565E6CFF;
+  margin: 0;
+}
+
+.my-account-edit-btn {
+  align-self: flex-start;
+}
+
+.my-account-profile-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.my-account-trainings-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  padding: 40px 48px;
+  border-top: 1px solid #DEE1E6FF;
+  box-sizing: border-box;
+  gap: 16px;
+}
+
+.my-account-trainings-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 40px;
+  padding: 32px 0;
+  width: 100%;
+  padding: 40px 48px;
+  border-top: 1px solid #DEE1E6FF;
+  box-sizing: border-box;
+  gap: 16px;
+}
+
+.my-account-photo-upload {
+  margin-bottom: 8px;
+}
+
+.my-account-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.my-account-upload-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.my-account-upload-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #171A1FFF;
+  margin: 0;
+}
+
+.my-account-upload-hint {
+  font-size: 12px;
+  color: #9095A1FF;
+  margin: 0;
+}
+
+.my-account-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.my-account-choose-btn {
+  height: 32px !important;
+  background-color: transparent;
+  color: #6355D8FF;
+  border: 1px solid #6355D8FF !important;
+  font-size: 13px !important;
+  padding: 0 12px !important;
+}
+
+.my-account-remove-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #9095A1FF;
+  cursor: pointer;
+  padding: 0;
+}
+
+.my-account-remove-btn:hover {
+  color: #171A1FFF;
+}
+
+.my-account-active-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.my-account-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.my-account-edit .textbox input {
+  background: #F3F4F6FF;
+  border-color: #F3F4F6FF;
+  color: #171a1f1C;
+}

@@ -1,0 +1,129 @@
+/* ── Registration Trainer ───────────────────────────────── */
+
+.registration-container {
+  padding: 40px 48px;
+  background: #FFFFFFFF;
+}
+
+.registration-title {
+  font-size: 48px;
+  font-weight: 700;
+  text-align: left;
+  color: #171A1FFF;
+  margin: 0 0 4px 0;
+}
+
+.registration-subtitle {
+  font-size: 18px;
+  line-height: 50px;
+  text-align: left;
+  color: #6E7787FF;
+}
+
+.registration-body {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.registration-image {
+  width: 40%;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.registration-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.textbox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+  opacity: 1;
+}
+
+.textbox input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 52px;
+  padding-left: 20px;
+  padding-right: 20px;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  background: #FFFFFFFF;
+  border-radius: 6px;
+  border: 1px solid #BCC1CAFF;
+  outline: none;
+}
+
+.textbox .label {
+  color: black;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.textbox input:hover {
+  color: #171A1FFF;
+  background: #FFFFFFFF;
+  border-color: #4D3ED3FF;
+}
+
+.dropdown {
+  display: flex;
+  color: #171A1FFF;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.dropdown .dropdown-button {
+  position: relative;
+  width: 100%;
+}
+
+.dropdown .dropdown-button select {
+  width: 100%;
+  height: 52px;
+  padding-left: 20px;
+  padding-right: 52px;
+  font-size: 18px;
+  color: #171A1FFF;
+  background: #FFFFFFFF;
+  border-radius: 6px;
+  border: 1px solid #BCC1CAFF;
+  outline: none;
+  appearance: none;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.dropdown-arrow {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.dropdown .label {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+}

@@ -1,0 +1,72 @@
+/* ── Trainings ──────────────────────────────────────────── */
+
+.trainings-page {
+  background-color: #FFFFFFFF;
+}
+
+.trainings-header {
+  padding: 24px 48px 0;
+}
+
+.trainings-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #171A1FFF;
+  text-align: center;
+  margin: 0;
+}
+
+.breadcrumb-link {
+  text-align: left;
+}
+
+.breadcrumb-current {
+  align-self: center;
+}
+
+.trainings-add {
+  padding: 50px 48px;
+  
+}
+
+.trainings-search-section {
+  padding: 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trainings-search-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #171A1FFF;
+  text-align: left;
+  margin: 0;
+}
+
+.trainings-search-form {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.trainings-textbox {
+  min-width: 180px;
+  flex: 1;
+}
+
+.trainings-datepickers {
+  display: flex;
+  gap: 16px;
+}
+
+/* ── Box row wrapper ────────────────────────────────────── */
+
+.boxes {
+  display: flex;
+  gap: 24px;
+  padding: 32px 48px;
+  margin-top: 40px;
+  margin-bottom: 60px;
+}

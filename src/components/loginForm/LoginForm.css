@@ -1,0 +1,83 @@
+/* ── Login ──────────────────────────────────────────────── */
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #FFFFFFFF;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 32px;
+}
+
+.login-title {
+  font-size: 32px;
+  line-height: 5px;
+  font-weight: 700;
+  color: #171A1FFF;
+}
+
+.login-subtitle {
+  font-size: 20px;
+  line-height: 20px;
+  color: #565E6CFF;
+}
+
+.credentials {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.credentials .input-wrapper input {
+  background: #F3F4F6FF;
+}
+
+.credentials .textbox input {
+  padding-left: 50px;
+  border-style: hidden;
+  background: #F3F4F6FF;
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 16px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.input-icon-right {
+  position: absolute;
+  right: 14px;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.sign-text {
+  color: #6355D8FF;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.or-text {
+  font-weight: 700;
+  margin: 16px 0;
+}
+
+.centerCaptcha > div > div > div {
+  width: 100% !important;
+}

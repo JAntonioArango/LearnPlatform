@@ -1,0 +1,35 @@
+/* ── Breadcrumb ─────────────────────────────────────────── */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  padding: 12px 48px;
+  border-bottom: 1px solid #DEE1E6FF;
+  background-color: #FFFFFFFF;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb-link {
+  font-size: 14px;
+  color: #6355D8FF;
+  text-decoration: none;
+}
+
+.breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb-separator {
+  font-size: 25px;
+  color: #9095A1FF;
+  margin: 0 8px;
+}
+
+.breadcrumb-current {
+  font-size: 14px;
+  color: #171A1FFF;
+}

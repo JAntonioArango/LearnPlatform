@@ -1,0 +1,67 @@
+/* ── Modal ──────────────────────────────────────────────── */
+
+.modal-trigger {
+  display: inline-block;
+  padding: 32px 48px;
+}
+
+.modal-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 560px;
+  background: #FFFFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  padding: 40px;
+  outline: none;
+}
+
+.modal-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #9095A1FF;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+}
+
+.modal-close:hover {
+  color: #171A1FFF;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #171A1FFF;
+  margin: 0 0 16px 0;
+}
+
+.modal-body {
+  font-size: 16px;
+  color: #171A1FFF;
+  line-height: 1.4;
+  margin: 0 0 12px 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modal-actions .btn-important {
+  width: 81px;
+}
+
+.modal-actions .btn-secondary {
+  width: 81px;
+  background-color: transparent;
+  color: #9095A1FF;
+}

@@ -1,48 +1,40 @@
+import { Routes, Route } from "react-router-dom";
 import "./App.css";
-import HeaderBar from "./components/Header"
-import LoginForm from "./components/LoginForm";
-import RegistrationTrainer from "./components/RegistrationTrainer";
-import RegistrationStudent from "./components/RegistrationStudent";
-import 'react-toastify/dist/ReactToastify.css';
-import Toaster from "./components/Toaster";
-import FooterBar from "./components/Footer";
-import StudentCard from "./components/JoinUsStudent";
-import TrainerCard from "./components/JoinUsTrainer";
-import Box1 from "./components/Box1";
-import Box2 from "./components/Box2";
-import Box3 from "./components/Box3";
-import Table from "./components/Table";
-import Breadcrumbs from "./components/Breadcrumbs";
-import BasicModal from "./components/Modal-box";
-import ProfileMenu from "./components/Mini-profile";
-import MyAccount from "./components/MyAccountList";
+import Layout from "./components/layout/Layout";
 
-function App(props) {
+import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
+import JoinUsPage from "./pages/JoinUsPage";
+import BlogPage from "./pages/BlogPage";
+import AboutUsPage from "./pages/AboutUsPage";
+import MyAccountPage from "./pages/MyAccountPage";
+import RegistrationStudentPage from "./pages/RegistrationStudentPage";
+import RegistrationTrainerPage from "./pages/RegistrationTrainerPage";
+import RegistrationStudentVerificationPage from "./pages/RegistrationStudentVerificationPage";
+import RegistrationTrainerVerificationPage from "./pages/RegistrationTrainerVerificationPage";
+import TrainingPage from "./pages/TrainingPage";
+import SecurityPage from "./pages/SecurityPage";
+import NotFoundPage from "./pages/NotFoundPage";
+
+function App() {
   return (
-    <>
-      <div>
-        <HeaderBar />
-        <Breadcrumbs />
-        <LoginForm />
-        <StudentCard />
-        <TrainerCard />
-        <RegistrationTrainer />
-        <RegistrationStudent />
-        <Toaster/>
-        <div className="boxes">
-          <Box1 />
-          <Box2 />
-          <Box3 />
-        </div>
-        <BasicModal />
-        <ProfileMenu />
-        <MyAccount />
-        <Table />
-        <FooterBar />
-
-      </div>
-
-    </>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/join-us" element={<JoinUsPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/about-us" element={<AboutUsPage />} />
+          <Route path="/my-account" element={<MyAccountPage />} />
+          <Route path="/my-account/training" element={<TrainingPage />} />
+          <Route path="/my-account/security" element={<SecurityPage />} />
+          <Route path="/join-us/register-student" element={<RegistrationStudentPage />} />
+          <Route path="/join-us/register-student/verification" element={<RegistrationStudentVerificationPage />} />
+          <Route path="/join-us/register-trainer" element={<RegistrationTrainerPage />} />
+          <Route path="/join-us/register-trainer/verification" element={<RegistrationTrainerVerificationPage />} />
+        </Route>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
   );
 }
 
