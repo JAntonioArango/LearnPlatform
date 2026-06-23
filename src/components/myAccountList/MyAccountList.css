@@ -3,7 +3,7 @@
 .my-account {
   display: flex;
   flex-direction: column;
-  background-color: #FFFFFFFF;
+  background-color: #ffffffff;
 }
 
 .my-account-top {
@@ -24,7 +24,7 @@
 .my-account-title {
   font-size: 22px;
   font-weight: 700;
-  color: #171A1FFF;
+  color: #171a1fff;
   margin: 0 0 20px 0;
 }
 
@@ -46,12 +46,12 @@
 
 .my-account-status {
   font-size: 14px;
-  color: #9095A1FF;
+  color: #9095a1ff;
   margin: 4px 0 0 0;
 }
 
 .my-account-status--active {
-  color: #2EB56AFF;
+  color: #2eb56aff;
 }
 
 .my-account-fields {
@@ -64,13 +64,13 @@
 .my-account-field-label {
   font-size: 13px;
   font-weight: 700;
-  color: #171A1FFF;
+  color: #171a1fff;
   margin: 0 0 2px 0;
 }
 
 .my-account-field-value {
   font-size: 14px;
-  color: #565E6CFF;
+  color: #565e6cff;
   margin: 0;
 }
 
@@ -91,7 +91,7 @@
   text-align: left;
   width: 100%;
   padding: 40px 48px;
-  border-top: 1px solid #DEE1E6FF;
+  border-top: 1px solid #dee1e6ff;
   box-sizing: border-box;
   gap: 16px;
 }
@@ -105,7 +105,7 @@
   padding: 32px 0;
   width: 100%;
   padding: 40px 48px;
-  border-top: 1px solid #DEE1E6FF;
+  border-top: 1px solid #dee1e6ff;
   box-sizing: border-box;
   gap: 16px;
 }
@@ -130,13 +130,13 @@
 .my-account-upload-label {
   font-size: 14px;
   font-weight: 600;
-  color: #171A1FFF;
+  color: #171a1fff;
   margin: 0;
 }
 
 .my-account-upload-hint {
   font-size: 12px;
-  color: #9095A1FF;
+  color: #9095a1ff;
   margin: 0;
 }
 
@@ -150,8 +150,8 @@
 .my-account-choose-btn {
   height: 32px !important;
   background-color: transparent;
-  color: #6355D8FF;
-  border: 1px solid #6355D8FF !important;
+  color: #6355d8ff;
+  border: 1px solid #6355d8ff !important;
   font-size: 13px !important;
   padding: 0 12px !important;
 }
@@ -160,13 +160,13 @@
   background: none;
   border: none;
   font-size: 13px;
-  color: #9095A1FF;
+  color: #9095a1ff;
   cursor: pointer;
   padding: 0;
 }
 
 .my-account-remove-btn:hover {
-  color: #171A1FFF;
+  color: #171a1fff;
 }
 
 .my-account-active-row {
@@ -184,7 +184,7 @@
 }
 
 .my-account-edit .textbox input {
-  background: #F3F4F6FF;
-  border-color: #F3F4F6FF;
-  color: #171a1f1C;
+  background: #f3f4f6ff;
+  border-color: #f3f4f6ff;
+  color: #171a1f1c;
 }

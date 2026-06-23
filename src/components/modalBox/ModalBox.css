@@ -11,7 +11,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: 560px;
-  background: #FFFFFFFF;
+  background: #ffffffff;
   border-radius: 12px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
   padding: 40px;
@@ -25,26 +25,26 @@
   background: none;
   border: none;
   font-size: 24px;
-  color: #9095A1FF;
+  color: #9095a1ff;
   cursor: pointer;
   line-height: 1;
   padding: 4px;
 }
 
 .modal-close:hover {
-  color: #171A1FFF;
+  color: #171a1fff;
 }
 
 .modal-title {
   font-size: 24px;
   font-weight: 700;
-  color: #171A1FFF;
+  color: #171a1fff;
   margin: 0 0 16px 0;
 }
 
 .modal-body {
   font-size: 16px;
-  color: #171A1FFF;
+  color: #171a1fff;
   line-height: 1.4;
   margin: 0 0 12px 0;
 }
@@ -63,5 +63,5 @@
 .modal-actions .btn-secondary {
   width: 81px;
   background-color: transparent;
-  color: #9095A1FF;
+  color: #9095a1ff;
 }

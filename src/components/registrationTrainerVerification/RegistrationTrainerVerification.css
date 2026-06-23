@@ -2,14 +2,14 @@
 
 .registration-container {
   padding: 40px 48px;
-  background: #FFFFFFFF;
+  background: #ffffffff;
 }
 
 .registration-title {
   font-size: 48px;
   font-weight: 700;
   text-align: left;
-  color: #171A1FFF;
+  color: #171a1fff;
   margin: 0 0 4px 0;
 }
 
@@ -17,7 +17,7 @@
   font-size: 18px;
   line-height: 50px;
   text-align: left;
-  color: #6E7787FF;
+  color: #6e7787ff;
 }
 
 .registration-body {
@@ -57,7 +57,7 @@
 }
 
 .textbox-verification input {
-  color: #F22128FF;
+  color: #f22128ff;
   width: 100%;
   box-sizing: border-box;
   height: 52px;
@@ -66,14 +66,14 @@
   font-size: 18px;
   line-height: 28px;
   font-weight: 400;
-  background: #FFFFFFFF;
+  background: #ffffffff;
   border-radius: 6px;
-  border: 1px solid #F22128FF;
+  border: 1px solid #f22128ff;
   outline: none;
 }
 
 .textbox-verification .label {
-  color: #F22128FF;
+  color: #f22128ff;
   font-size: 18px;
   line-height: 28px;
   font-weight: 700;
@@ -84,14 +84,14 @@
 }
 
 .textbox-verification input:hover {
-  color: #171A1FFF;
-  background: #FFFFFFFF;
-  border-color: #F22128FF;
+  color: #171a1fff;
+  background: #ffffffff;
+  border-color: #f22128ff;
 }
 
 .dropdown-verification {
   display: flex;
-  color: #171A1FFF;
+  color: #171a1fff;
   flex-direction: column;
   gap: 6px;
   padding: 8px 0;
@@ -108,10 +108,10 @@
   padding-left: 20px;
   padding-right: 52px;
   font-size: 18px;
-  color: #F22128FF;
-  background: #FFFFFFFF;
+  color: #f22128ff;
+  background: #ffffffff;
   border-radius: 6px;
-  border: 1px solid #F22128FF;
+  border: 1px solid #f22128ff;
   outline: none;
   appearance: none;
   box-sizing: border-box;
@@ -129,7 +129,7 @@
 }
 
 .dropdown-verification .label {
-  color: #F22128FF;
+  color: #f22128ff;
   font-size: 18px;
   line-height: 28px;
   font-weight: 700;

@@ -1,7 +1,7 @@
 /* ── Trainings ──────────────────────────────────────────── */
 
 .trainings-page {
-  background-color: #FFFFFFFF;
+  background-color: #ffffffff;
 }
 
 .trainings-header {
@@ -11,7 +11,7 @@
 .trainings-title {
   font-size: 32px;
   font-weight: 700;
-  color: #171A1FFF;
+  color: #171a1fff;
   text-align: center;
   margin: 0;
 }
@@ -26,7 +26,6 @@
 
 .trainings-add {
   padding: 50px 48px;
-  
 }
 
 .trainings-search-section {
@@ -39,7 +38,7 @@
 .trainings-search-title {
   font-size: 20px;
   font-weight: 700;
-  color: #171A1FFF;
+  color: #171a1fff;
   text-align: left;
   margin: 0;
 }

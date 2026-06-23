@@ -2,7 +2,7 @@
 
 .table-wrapper {
   padding: 32px 48px;
-  background-color: #FFFFFFFF;
+  background-color: #ffffffff;
 }
 
 .gray-row {
@@ -13,18 +13,18 @@
   text-align: left;
   font-size: 32px;
   font-weight: 700;
-  color: #171A1FFF;
+  color: #171a1fff;
   margin: 0 0 16px 0;
 }
 
 .table-container {
-  border: 1px solid #DEE1E6FF !important;
+  border: 1px solid #dee1e6ff !important;
   border-radius: 8px !important;
   box-shadow: none !important;
 }
 
 .table-head-row {
-  background-color: #F3F4F6FF;
+  background-color: #f3f4f6ff;
 }
 
 .table-head-cell {
@@ -39,32 +39,32 @@
 }
 
 .table-body-row:hover {
-  background-color: #FAFAFAFF;
+  background-color: #fafafaff;
 }
 
 .gray-row {
-  background-color: #F3F4F6FF;
+  background-color: #f3f4f6ff;
 }
 
 .table-cell {
-  color: #565E6CFF !important;
+  color: #565e6cff !important;
   padding: 16px !important;
 }
 
 .table-cell-bold {
   font-weight: 700 !important;
-  color: #171A1FFF !important;
+  color: #171a1fff !important;
   padding: 16px !important;
 }
 
 .table-cell-regular {
-  color: #171A1FFF !important;
+  color: #171a1fff !important;
   padding: 16px !important;
 }
 
 .table-chip {
-  background-color: #EDE9FFFF !important;
-  color: #6355D8FF !important;
+  background-color: #ede9ffff !important;
+  color: #6355d8ff !important;
   font-weight: 500 !important;
   font-size: 13px !important;
   border-radius: 14px !important;

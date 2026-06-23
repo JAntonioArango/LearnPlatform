@@ -1,4 +1,4 @@
-import MyAccountList from "../components/myAccountList/MyAccountList"
+import MyAccountList from "../components/myAccountList/MyAccountList";
 
 function MyAccountPage() {
   return <MyAccountList />;

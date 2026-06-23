@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: 1fr 380px;
   column-gap: 48px;
-  grid-template-areas: 
+  grid-template-areas:
     "top      newsletter"
     "divider  divider"
     "bottom   bottom";
@@ -39,18 +39,18 @@
 .footer-col-title {
   font-size: 16px;
   font-weight: 700;
-  color: #171A1FFF;
+  color: #171a1fff;
   margin: 0 0 4px 0;
 }
 
 .footer-link {
   font-size: 15px;
-  color: #565E6CFF;
+  color: #565e6cff;
   text-decoration: none;
 }
 
 .footer-link:hover {
-  color: #6355D8FF;
+  color: #6355d8ff;
 }
 
 .footer-newsletter {
@@ -62,13 +62,13 @@
 .footer-newsletter-title {
   font-size: 18px;
   font-weight: 700;
-  color: #6355D8FF;
+  color: #6355d8ff;
   margin: 0 0 6px 0;
 }
 
 .footer-newsletter-subtitle {
   font-size: 14px;
-  color: #565E6CFF;
+  color: #565e6cff;
   margin: 0 0 16px 0;
 }
 
@@ -97,9 +97,9 @@
   padding-left: 40px;
   padding-right: 12px;
   font-size: 15px;
-  color: #171A1FFF;
-  background: #FFFFFFFF;
-  border: 1px solid #BCC1CAFF;
+  color: #171a1fff;
+  background: #ffffffff;
+  border: 1px solid #bcc1caff;
   border-right: none;
   border-radius: 6px 0 0 6px;
   outline: none;
@@ -107,7 +107,7 @@
 }
 
 .footer-email-input:focus {
-  border-color: #6355D8FF;
+  border-color: #6355d8ff;
 }
 
 .footer-subscribe-btn {
@@ -122,7 +122,7 @@
   grid-area: divider;
   width: 100%;
   height: 1px;
-  background-color: #DEE1E6FF;
+  background-color: #dee1e6ff;
   margin-top: 40px;
 }
 
@@ -145,9 +145,9 @@
   height: 36px;
   padding: 0 36px 0 12px;
   font-size: 14px;
-  color: #171A1FFF;
-  background: #FFFFFFFF;
-  border: 1px solid #BCC1CAFF;
+  color: #171a1fff;
+  background: #ffffffff;
+  border: 1px solid #bcc1caff;
   border-radius: 6px;
   outline: none;
   appearance: none;
@@ -167,7 +167,7 @@
 
 .footer-legal {
   font-size: 14px;
-  color: #565E6CFF;
+  color: #565e6cff;
   margin: 0;
   text-align: center;
   flex: 1;
@@ -178,12 +178,12 @@
 }
 
 .footer-legal-link {
-  color: #565E6CFF;
+  color: #565e6cff;
   text-decoration: none;
 }
 
 .footer-legal-link:hover {
-  color: #6355D8FF;
+  color: #6355d8ff;
 }
 
 .footer-socials {
@@ -264,7 +264,7 @@
   .footer-legal-mobile {
     display: block;
     font-size: 14px;
-    color: #565E6CFF;
+    color: #565e6cff;
     text-align: center;
     padding: 20px 0 24px;
     margin: 0;

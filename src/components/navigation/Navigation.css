@@ -8,12 +8,12 @@
 
 .header-nav a {
   font-size: 16px;
-  color: #171A1FFF;
+  color: #171a1fff;
   text-decoration: none;
 }
 
 .header-nav a:hover {
-  color: #6355D8FF;
+  color: #6355d8ff;
 }
 
 .mobile-nav {
@@ -23,18 +23,18 @@
 
 .mobile-nav a {
   font-size: 16px;
-  color: #171A1FFF;
+  color: #171a1fff;
   text-decoration: none;
   padding: 14px 20px;
   border-left: 3px solid transparent;
 }
 
 .mobile-nav a.active {
-  color: #6355D8FF;
+  color: #6355d8ff;
   font-weight: 700;
-  border-left: 3px solid #6355D8FF;
+  border-left: 3px solid #6355d8ff;
 }
 
 .mobile-nav a:hover {
-  background: #F3F4F6FF;
+  background: #f3f4f6ff;
 }

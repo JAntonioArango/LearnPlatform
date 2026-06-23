@@ -1,11 +1,11 @@
-import AboutUs from "../components/aboutUs/AboutUs"
+import AboutUs from "../components/aboutUs/AboutUs";
 
 function AboutUsPage() {
-    return (
-        <>
-            <AboutUs />
-        </>
-    )
+  return (
+    <>
+      <AboutUs />
+    </>
+  );
 }
 
 export default AboutUsPage;

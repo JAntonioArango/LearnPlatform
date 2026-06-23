@@ -3,13 +3,13 @@ import HeaderBar from "../header/Header";
 import FooterBar from "../footer/Footer";
 
 function Layout() {
-    return (
-        <>
-            <HeaderBar />
-            <Outlet />
-            <FooterBar />
-        </>
-    )
+  return (
+    <>
+      <HeaderBar />
+      <Outlet />
+      <FooterBar />
+    </>
+  );
 }
 
 export default Layout;

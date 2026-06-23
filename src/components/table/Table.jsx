@@ -18,36 +18,12 @@ const rows = [
     "JavaScript Course",
     "Webinar",
     "Marta Black",
-    "15 d"
+    "15 d",
   ),
-  createData(
-    "12.03.2023",
-    "Course 2",
-    "Webinar",
-    "Student 1",
-    "10 d"
-  ),
-  createData(
-    "12.03.2023",
-    "Course 3",
-    "Webinar",
-    "Student 2",
-    "2 d"
-  ),
-  createData(
-    "12.03.2023",
-    "Course 4",
-    "",
-    "Student 3",
-    ""
-  ),
-  createData(
-    "12.03.2023",
-    "Course 5",
-    "",
-    "",
-    ""
-  ),
+  createData("12.03.2023", "Course 2", "Webinar", "Student 1", "10 d"),
+  createData("12.03.2023", "Course 3", "Webinar", "Student 2", "2 d"),
+  createData("12.03.2023", "Course 4", "", "Student 3", ""),
+  createData("12.03.2023", "Course 5", "", "", ""),
 ];
 
 export default function BasicTable() {
@@ -59,11 +35,13 @@ export default function BasicTable() {
         <Table sx={{ minWidth: 650 }} aria-label="training table">
           <TableHead>
             <TableRow className="table-head-row">
-              {["DATE", "TRAINIG NAME", "TYPE", "STUDENT NAME", "DURATION"].map((col) => (
-                <TableCell key={col} className="table-head-cell">
-                  {col}
-                </TableCell>
-              ))}
+              {["DATE", "TRAINIG NAME", "TYPE", "STUDENT NAME", "DURATION"].map(
+                (col) => (
+                  <TableCell key={col} className="table-head-cell">
+                    {col}
+                  </TableCell>
+                ),
+              )}
             </TableRow>
           </TableHead>
 
@@ -71,21 +49,31 @@ export default function BasicTable() {
             {rows.map((row, index) => (
               <TableRow
                 key={`${row.date}-${row.trainingName}`}
-                className={`table-body-row${index % 2 ? ' gray-row' : ''}`}
+                className={`table-body-row${index % 2 ? " gray-row" : ""}`}
               >
                 <TableCell className="table-cell">{row.date}</TableCell>
 
-                <TableCell className="table-cell-bold">{row.trainingName}</TableCell>
+                <TableCell className="table-cell-bold">
+                  {row.trainingName}
+                </TableCell>
 
                 <TableCell className="table-cell-regular">
                   {row.type && (
-                    <Chip label={row.type} size="small" className="table-chip" />
+                    <Chip
+                      label={row.type}
+                      size="small"
+                      className="table-chip"
+                    />
                   )}
                 </TableCell>
 
-                <TableCell className="table-cell-regular">{row.studentName}</TableCell>
+                <TableCell className="table-cell-regular">
+                  {row.studentName}
+                </TableCell>
 
-                <TableCell className="table-cell-regular">{row.duration}</TableCell>
+                <TableCell className="table-cell-regular">
+                  {row.duration}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

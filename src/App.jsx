@@ -1,6 +1,8 @@
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import Layout from "./components/layout/Layout";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -18,6 +20,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
   return (
+    <LocalizationProvider dateAdapter={AdapterDayjs}>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
@@ -28,13 +31,26 @@ function App() {
           <Route path="/my-account" element={<MyAccountPage />} />
           <Route path="/my-account/training" element={<TrainingPage />} />
           <Route path="/my-account/security" element={<SecurityPage />} />
-          <Route path="/join-us/register-student" element={<RegistrationStudentPage />} />
-          <Route path="/join-us/register-student/verification" element={<RegistrationStudentVerificationPage />} />
-          <Route path="/join-us/register-trainer" element={<RegistrationTrainerPage />} />
-          <Route path="/join-us/register-trainer/verification" element={<RegistrationTrainerVerificationPage />} />
+          <Route
+            path="/join-us/register-student"
+            element={<RegistrationStudentPage />}
+          />
+          <Route
+            path="/join-us/register-student/verification"
+            element={<RegistrationStudentVerificationPage />}
+          />
+          <Route
+            path="/join-us/register-trainer"
+            element={<RegistrationTrainerPage />}
+          />
+          <Route
+            path="/join-us/register-trainer/verification"
+            element={<RegistrationTrainerVerificationPage />}
+          />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+    </LocalizationProvider>
   );
 }
 

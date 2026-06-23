@@ -4,8 +4,8 @@
   display: flex;
   align-items: center;
   padding: 12px 48px;
-  border-bottom: 1px solid #DEE1E6FF;
-  background-color: #FFFFFFFF;
+  border-bottom: 1px solid #dee1e6ff;
+  background-color: #ffffffff;
 }
 
 .breadcrumb-item {
@@ -15,7 +15,7 @@
 
 .breadcrumb-link {
   font-size: 14px;
-  color: #6355D8FF;
+  color: #6355d8ff;
   text-decoration: none;
 }
 
@@ -25,11 +25,11 @@
 
 .breadcrumb-separator {
   font-size: 25px;
-  color: #9095A1FF;
+  color: #9095a1ff;
   margin: 0 8px;
 }
 
 .breadcrumb-current {
   font-size: 14px;
-  color: #171A1FFF;
+  color: #171a1fff;
 }

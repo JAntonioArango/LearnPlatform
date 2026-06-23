@@ -2,14 +2,14 @@
 
 .registration-container {
   padding: 40px 48px;
-  background: #FFFFFFFF;
+  background: #ffffffff;
 }
 
 .registration-title {
   font-size: 48px;
   font-weight: 700;
   text-align: left;
-  color: #171A1FFF;
+  color: #171a1fff;
   margin: 0 0 4px 0;
 }
 
@@ -17,7 +17,7 @@
   font-size: 18px;
   line-height: 50px;
   text-align: left;
-  color: #6E7787FF;
+  color: #6e7787ff;
 }
 
 .registration-body {
@@ -64,9 +64,9 @@
   font-size: 18px;
   line-height: 28px;
   font-weight: 400;
-  background: #FFFFFFFF;
+  background: #ffffffff;
   border-radius: 6px;
-  border: 1px solid #BCC1CAFF;
+  border: 1px solid #bcc1caff;
   outline: none;
 }
 
@@ -78,14 +78,14 @@
 }
 
 .textbox input:hover {
-  color: #171A1FFF;
-  background: #FFFFFFFF;
-  border-color: #4D3ED3FF;
+  color: #171a1fff;
+  background: #ffffffff;
+  border-color: #4d3ed3ff;
 }
 
 .dropdown {
   display: flex;
-  color: #171A1FFF;
+  color: #171a1fff;
   flex-direction: column;
   gap: 6px;
   padding: 8px 0;
@@ -102,10 +102,10 @@
   padding-left: 20px;
   padding-right: 52px;
   font-size: 18px;
-  color: #171A1FFF;
-  background: #FFFFFFFF;
+  color: #171a1fff;
+  background: #ffffffff;
   border-radius: 6px;
-  border: 1px solid #BCC1CAFF;
+  border: 1px solid #bcc1caff;
   outline: none;
   appearance: none;
   box-sizing: border-box;
