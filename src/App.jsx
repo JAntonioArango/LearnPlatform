@@ -16,7 +16,9 @@ import RegistrationStudentVerificationPage from "./pages/RegistrationStudentVeri
 import RegistrationTrainerVerificationPage from "./pages/RegistrationTrainerVerificationPage";
 import RegistrationConfirmationPage from "./pages/RegistrationConfirmationPage";
 import TrainingPage from "./pages/TrainingPage";
+import AddTrainingPage from "./pages/AddTrainingPage";
 import SecurityPage from "./pages/SecurityPage";
+import DeleteAccountPage from "./pages/DeleteAccountPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
@@ -31,23 +33,13 @@ function App() {
           <Route path="/about-us" element={<AboutUsPage />} />
           <Route path="/my-account" element={<MyAccountPage />} />
           <Route path="/my-account/training" element={<TrainingPage />} />
+          <Route path="/my-account/training/add" element={<AddTrainingPage />} />
           <Route path="/my-account/security" element={<SecurityPage />} />
-          <Route
-            path="/join-us/register-student"
-            element={<RegistrationStudentPage />}
-          />
-          <Route
-            path="/join-us/register-student/verification"
-            element={<RegistrationStudentVerificationPage />}
-          />
-          <Route
-            path="/join-us/register-trainer"
-            element={<RegistrationTrainerPage />}
-          />
-          <Route
-            path="/join-us/register-trainer/verification"
-            element={<RegistrationTrainerVerificationPage />}
-          />
+          <Route path="/my-account/delete" element={<DeleteAccountPage />} />
+          <Route path="/join-us/register-student" element={<RegistrationStudentPage />} />
+          <Route path="/join-us/register-student/verification" element={<RegistrationStudentVerificationPage />} />
+          <Route path="/join-us/register-trainer" element={<RegistrationTrainerPage />} />
+          <Route path="/join-us/register-trainer/verification" element={<RegistrationTrainerVerificationPage />} />
           <Route path="/registration-confirmation" element={<RegistrationConfirmationPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />

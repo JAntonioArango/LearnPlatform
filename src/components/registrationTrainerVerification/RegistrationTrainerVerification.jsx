@@ -1,16 +1,38 @@
 import "./RegistrationTrainerVerification.css";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { registerUser, loginUser } from "../../store/authSlice";
 import trainertImage from "../../assets/trainerImage.png";
 import downArrowIcon from "../../assets/downArrowIcon.svg";
 
+const DEFAULT_PASSWORD = "qwerty12345";
+
 const RegistrationTrainerVerification = () => {
   const trainer = useSelector((state) => state.registration.trainer);
+  const { loading, error } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    navigate("/registration-confirmation", { state: { role: "trainer" } });
+
+    const result = await dispatch(
+      registerUser({
+        username: trainer.firstName,
+        password: DEFAULT_PASSWORD,
+        email: trainer.email,
+        lastName: trainer.lastName,
+      }),
+    );
+
+    if (registerUser.fulfilled.match(result)) {
+      const loginResult = await dispatch(
+        loginUser({ username: trainer.firstName, password: DEFAULT_PASSWORD }),
+      );
+      if (loginUser.fulfilled.match(loginResult)) {
+        navigate("/registration-confirmation", { state: { role: "trainer" } });
+      }
+    }
   };
 
   return (
@@ -61,12 +83,15 @@ const RegistrationTrainerVerification = () => {
             </div>
           </div>
 
+          {error && <p className="error-text">{error}</p>}
+
           <button
             type="submit"
             className="btn-primary"
             style={{ width: "100%" }}
+            disabled={loading}
           >
-            Submit
+            {loading ? "Submitting..." : "Submit"}
           </button>
         </form>
       </div>

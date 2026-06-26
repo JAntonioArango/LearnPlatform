@@ -1,18 +1,26 @@
 import "./Trainings.css";
 import "../breadcrumbs/Breadcrumbs.css";
-import { useSelector } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { setFilters } from "../../store/trainingsSlice";
 import dayjs from "dayjs";
-import Toaster from "../toaster/Toaster";
 import MyDatePicker from "../datePicker/DatePicker";
 import BasicTable from "../table/Table";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { toast, ToastContainer } from "react-toastify";
+import { useEffect } from "react";
 
 function Trainings() {
   const dispatch = useDispatch();
+  const location = useLocation();
   const { trainerName, specialization, fromDate, toDate } = useSelector(
     (state) => state.trainings,
   );
+
+  useEffect(() => {
+    if (location.state?.trainingAdded) {
+      toast.success("Training added!");
+    }
+  }, []);
 
   return (
     <div className="trainings-page">
@@ -33,7 +41,10 @@ function Trainings() {
       </div>
 
       <div className="trainings-add">
-        <Toaster />
+        <ToastContainer position="top-right" autoClose={3000} theme="colored" />
+        <Link to="/my-account/training/add" className="btn-secondary">
+          Add training
+        </Link>
       </div>
 
       <div className="trainings-search-section">

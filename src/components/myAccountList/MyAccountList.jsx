@@ -3,13 +3,14 @@ import "../button/Button.css";
 import "../miniProfile/MiniProfile.css";
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { setProfile } from "../../store/authSlice";
-import { Link } from "react-router-dom";
+import { updateProfile } from "../../store/authSlice";
+import { Link, useNavigate } from "react-router-dom";
 import pfpGirl from "../../assets/pfpGirl.jpg";
 
 function MyAccount() {
   const dispatch = useDispatch();
-  const profile = useSelector((state) => state.auth.profile);
+  const navigate = useNavigate();
+  const { profile, loading, error } = useSelector((state) => state.auth);
   const [editMode, setEditMode] = useState(false);
   const [form, setForm] = useState(profile);
 
@@ -21,9 +22,23 @@ function MyAccount() {
     }));
   }
 
-  function handleSave() {
-    dispatch(setProfile(form));
-    setEditMode(false);
+  async function handleSave() {
+    const result = await dispatch(
+      updateProfile({
+        username: profile.username,
+        profileData: {
+          email: form.email,
+          lastName: form.lastName,
+          dateOfBirth: form.dateOfBirth,
+          address: form.address,
+          active: form.active,
+        },
+      }),
+    );
+
+    if (updateProfile.fulfilled.match(result)) {
+      setEditMode(false);
+    }
   }
 
   function handleCancel() {
@@ -51,9 +66,8 @@ function MyAccount() {
 
           <div className="my-account-fields">
             {[
-              ["First Name", profile.firstName],
+              ["Username", profile.username],
               ["Last Name", profile.lastName],
-              ["User Name", profile.userName],
               ["Date of birth", profile.dateOfBirth],
               ["Address", profile.address],
               ["Email", profile.email],
@@ -81,6 +95,15 @@ function MyAccount() {
             >
               Change Password
             </Link>
+          </div>
+
+          <div style={{ marginTop: "1rem" }}>
+            <button
+              className="btn-important my-account-cancel-btn"
+              onClick={() => navigate("/my-account/delete")}
+            >
+              Delete Account
+            </button>
           </div>
         </div>
 
@@ -112,9 +135,7 @@ function MyAccount() {
             </div>
 
             {[
-              { label: "First name", name: "firstName", placeholder: "Marta" },
               { label: "Last name", name: "lastName", placeholder: "Black" },
-              { label: "User name", name: "userName", placeholder: "Marta_st" },
               {
                 label: "Date of birth",
                 name: "dateOfBirth",
@@ -128,14 +149,14 @@ function MyAccount() {
               {
                 label: "Email",
                 name: "email",
-                placeholder: "marta_12334@gmail.com",
+                placeholder: "user@example.com",
               },
             ].map(({ label, name, placeholder }) => (
               <div key={name} className="textbox">
                 <label className="label">{label}</label>
                 <input
                   name={name}
-                  value={form[name]}
+                  value={form[name] || ""}
                   placeholder={placeholder}
                   onChange={handleChange}
                 />
@@ -153,16 +174,23 @@ function MyAccount() {
               />
             </div>
 
+            {error && <p className="error-text">{error}</p>}
+
             <div className="my-account-active-row">
-              <button className="btn-important my-account-cancel-btn" onClick={handleCancel}>
+              <button
+                className="btn-important my-account-cancel-btn"
+                onClick={handleCancel}
+              >
                 Cancel
               </button>
-              <button className="btn-primary my-account-edit-btn" onClick={handleSave}>
-                Save changes
+              <button
+                className="btn-primary my-account-edit-btn"
+                onClick={handleSave}
+                disabled={loading}
+              >
+                {loading ? "Saving..." : "Save changes"}
               </button>
-
             </div>
-
           </div>
         )}
       </div>

@@ -4,8 +4,9 @@ import ReCAPTCHA from "react-google-recaptcha";
 import eyeSlash from "../../assets/eyeSlash.svg";
 import user from "../../assets/user.svg";
 import lock from "../../assets/lock.svg";
-import { useDispatch } from "react-redux";
-import { login } from "../../store/authSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { loginUser } from "../../store/authSlice";
+import { useNavigate } from "react-router-dom";
 
 function LoginForm() {
   const [username, setUsername] = useState("");
@@ -13,8 +14,10 @@ function LoginForm() {
   const [captchaToken, setCaptchaToken] = useState(null);
   const captchaRef = useRef(null);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { loading, error } = useSelector((state) => state.auth);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!captchaToken) {
@@ -22,8 +25,11 @@ function LoginForm() {
       return;
     }
 
-    dispatch(login({ username }));
-    console.log("Logging in as: ", username);
+    const result = await dispatch(loginUser({ username, password }));
+
+    if (loginUser.fulfilled.match(result)) {
+      navigate("/");
+    }
   };
 
   return (
@@ -42,7 +48,7 @@ function LoginForm() {
                 <input
                   type="text"
                   id="username"
-                  placeholder="Enter email"
+                  placeholder="Enter username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   required
@@ -71,12 +77,16 @@ function LoginForm() {
               </div>
             </div>
           </div>
+
+          {error && <p className="error-text">{error}</p>}
+
           <button
             type="submit"
             className="btn-primary"
             style={{ width: "100%" }}
+            disabled={loading}
           >
-            Sign In
+            {loading ? "Signing in..." : "Sign In"}
           </button>
           <p className="or-text">OR</p>
           <footer className="text">

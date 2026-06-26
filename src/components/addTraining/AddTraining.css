@@ -1,0 +1,277 @@
+/* ── Add Training ───────────────────────────────────────── */
+
+.add-training-page {
+  background-color: #ffffff;
+  min-height: 100%;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.add-training-header {
+  padding: 24px 48px 0;
+}
+
+.add-training-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #171a1f;
+  text-align: center;
+  margin: 0 0 32px 0;
+}
+
+/* ── Two-column body ────────────────────────────────────── */
+
+.add-training-body {
+  display: flex;
+  gap: 64px;
+  padding: 0 48px 32px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.add-training-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.add-training-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  flex-shrink: 0;
+  padding-top: 40px;
+}
+
+/* ── Section title ──────────────────────────────────────── */
+
+.add-training-section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #171a1f;
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+/* ── Date picker row ────────────────────────────────────── */
+
+.add-training-datepicker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.add-training-datepicker .label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  line-height: 28px;
+}
+
+/* Make MUI DatePicker fill the width and match textbox height */
+.add-training-datepicker .MuiFormControl-root {
+  width: 100%;
+}
+
+.add-training-datepicker .MuiInputBase-root {
+  height: 52px;
+  font-size: 18px;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.add-training-datepicker .MuiOutlinedInput-notchedOutline {
+  border-color: #bcc1ca;
+}
+
+.add-training-datepicker
+  .MuiInputBase-root:hover
+  .MuiOutlinedInput-notchedOutline {
+  border-color: #4d3ed3;
+}
+
+/* ── Textarea ───────────────────────────────────────────── */
+
+.add-training-textarea-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.add-training-textarea-wrapper .label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  line-height: 28px;
+}
+
+.add-training-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 110px;
+  padding: 14px 20px;
+  font-size: 18px;
+  font-family: inherit;
+  line-height: 1.5;
+  color: #171a1f;
+  background: #f3f4f6;
+  border: 1px solid #bcc1ca;
+  border-radius: 6px;
+  outline: none;
+  resize: vertical;
+}
+
+.add-training-textarea:hover {
+  border-color: #4d3ed3;
+}
+
+.add-training-textarea::placeholder {
+  color: #9095a1;
+}
+
+/* ── Trainers custom dropdown ───────────────────────────── */
+
+.add-training-trainers {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-training-trainers .label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  line-height: 28px;
+}
+
+.trainers-search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.trainers-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 48px 0 20px;
+  font-size: 18px;
+  line-height: 28px;
+  color: #171a1f;
+  background: #ffffff;
+  border: 1px solid #bcc1ca;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+}
+
+.trainers-search-input:hover,
+.trainers-search-input:focus {
+  border-color: #4d3ed3;
+}
+
+.trainers-search-input::placeholder {
+  color: #9095a1;
+}
+
+.trainers-search-arrow {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.trainers-dropdown-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #bcc1ca;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  z-index: 100;
+}
+
+.trainers-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  color: #171a1f;
+  transition: background 0.15s;
+}
+
+.trainers-dropdown-item:hover {
+  background: #f3f4f6;
+}
+
+.trainers-dropdown-name {
+  font-size: 16px;
+  color: #171a1f;
+}
+
+.trainers-dropdown-empty {
+  padding: 12px 20px;
+  font-size: 16px;
+  color: #9095a1;
+}
+
+/* Radio circle */
+.trainers-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #bcc1ca;
+  flex-shrink: 0;
+  display: inline-block;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.trainers-radio--selected {
+  border: 5px solid #6355d8;
+}
+
+.trainers-dropdown-item:hover .trainers-radio:not(.trainers-radio--selected) {
+  border-color: #6355d8;
+}
+
+/* ── Footer actions ─────────────────────────────────────── */
+
+.add-training-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 48px 48px;
+}
+
+.add-training-cancel {
+  font-size: 16px;
+  color: #565e6c;
+  text-decoration: none;
+  padding: 0 16px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  transition: color 0.15s;
+}
+
+.add-training-cancel:hover {
+  color: #171a1f;
+  text-decoration: underline;
+}

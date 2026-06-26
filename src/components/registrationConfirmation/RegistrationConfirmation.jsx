@@ -11,7 +11,7 @@ function RegistrationConfirmation() {
   const trainer = useSelector((state) => state.registration.trainer);
 
   const user = role === "trainer" ? trainer : student;
-  const userName = `${user.firstName}_${role === "trainer" ? "tr" : "st"}`;
+  const userName = user.firstName;
 
   return (
     <div className="confirmation-container">

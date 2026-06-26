@@ -28,10 +28,10 @@ function HeaderBar() {
         <Navigation items={navItems} />
 
         <div className="header-buttons">
-          <Link to="login" className="btn-sign-in btn-primary">
+          <Link to="/login" className="btn-sign-in btn-primary">
             Sign in
           </Link>
-          <Link to="join-us" className="btn-primary">
+          <Link to="/join-us" className="btn-primary">
             Join us
           </Link>
         </div>

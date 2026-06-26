@@ -1,6 +1,8 @@
 import "./Security.css";
 import "../button/Button.css";
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { changePassword } from "../../store/authSlice";
 import eyeSlash from "../../assets/eyeSlash.svg";
 import lock from "../../assets/lock.svg";
 
@@ -8,20 +10,41 @@ function Security() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
-  const handleSubmit = (e) => {
+  const dispatch = useDispatch();
+  const { loading, error, profile } = useSelector((state) => state.auth);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Change password:", {
-      currentPassword,
-      newPassword,
-      confirmPassword,
-    });
+    setSuccessMessage("");
+
+    if (newPassword !== confirmPassword) {
+      alert("New passwords do not match.");
+      return;
+    }
+
+    const result = await dispatch(
+      changePassword({
+        username: profile.username,
+        currentPassword,
+        newPassword,
+      }),
+    );
+
+    if (changePassword.fulfilled.match(result)) {
+      setSuccessMessage("Password changed successfully.");
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+    }
   };
 
   const handleCancel = () => {
     setCurrentPassword("");
     setNewPassword("");
     setConfirmPassword("");
+    setSuccessMessage("");
   };
 
   return (
@@ -92,6 +115,9 @@ function Security() {
               </div>
             </div>
 
+            {error && <p className="error-text">{error}</p>}
+            {successMessage && <p className="success-text">{successMessage}</p>}
+
             <div className="security-actions">
               <button
                 type="button"
@@ -103,8 +129,9 @@ function Security() {
               <button
                 type="submit"
                 className="btn-primary change-password-button"
+                disabled={loading}
               >
-                Change password
+                {loading ? "Saving..." : "Change password"}
               </button>
             </div>
           </form>

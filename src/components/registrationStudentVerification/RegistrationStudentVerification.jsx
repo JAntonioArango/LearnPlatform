@@ -1,17 +1,41 @@
 import "./RegistrationStudentVerification.css";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { registerUser, loginUser } from "../../store/authSlice";
 import studentImage from "../../assets/studentImage.png";
 import MyDatePicker from "../datePicker/DatePicker";
 import dayjs from "dayjs";
 
+const DEFAULT_PASSWORD = "qwerty12345";
+
 const RegistrationStudentVerification = () => {
   const student = useSelector((state) => state.registration.student);
+  const { loading, error } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    navigate("/registration-confirmation", { state: { role: "student" } });
+
+    const result = await dispatch(
+      registerUser({
+        username: student.firstName,
+        password: DEFAULT_PASSWORD,
+        email: student.email,
+        lastName: student.lastName,
+        dateOfBirth: student.dateOfBirth,
+        address: student.address,
+      }),
+    );
+
+    if (registerUser.fulfilled.match(result)) {
+      const loginResult = await dispatch(
+        loginUser({ username: student.firstName, password: DEFAULT_PASSWORD }),
+      );
+      if (loginUser.fulfilled.match(loginResult)) {
+        navigate("/registration-confirmation", { state: { role: "student" } });
+      }
+    }
   };
 
   return (
@@ -54,12 +78,15 @@ const RegistrationStudentVerification = () => {
             <input type="text" value={student.address} readOnly />
           </div>
 
+          {error && <p className="error-text">{error}</p>}
+
           <button
             type="submit"
             className="btn-primary"
             style={{ width: "100%" }}
+            disabled={loading}
           >
-            Submit
+            {loading ? "Submitting..." : "Submit"}
           </button>
         </form>
       </div>
