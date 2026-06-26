@@ -4,12 +4,15 @@ import ReCAPTCHA from "react-google-recaptcha";
 import eyeSlash from "../../assets/eyeSlash.svg";
 import user from "../../assets/user.svg";
 import lock from "../../assets/lock.svg";
+import { useDispatch } from "react-redux";
+import { login } from "../../store/authSlice";
 
 function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [captchaToken, setCaptchaToken] = useState(null);
   const captchaRef = useRef(null);
+  const dispatch = useDispatch();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -19,8 +22,8 @@ function LoginForm() {
       return;
     }
 
-    console.log("Form submitted with token:", captchaToken);
-    console.log("Logging in with: ", { username, password });
+    dispatch(login({ username }));
+    console.log("Logging in as: ", username);
   };
 
   return (
@@ -39,7 +42,7 @@ function LoginForm() {
                 <input
                   type="text"
                   id="username"
-                  placeholder="Enter ema"
+                  placeholder="Enter email"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   required
@@ -78,7 +81,7 @@ function LoginForm() {
           <p className="or-text">OR</p>
           <footer className="text">
             Don't have an account?
-            <a className="sign-text" href="/register">
+            <a className="sign-text" href="/join-us">
               {" "}
               Sign up
             </a>

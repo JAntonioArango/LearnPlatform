@@ -1,6 +1,7 @@
 import "./Trainings.css";
 import "../breadcrumbs/Breadcrumbs.css";
-import { useState } from "react";
+import { useSelector } from "react";
+import { setFilters } from "../../store/trainingsSlice";
 import dayjs from "dayjs";
 import Toaster from "../toaster/Toaster";
 import MyDatePicker from "../datePicker/DatePicker";
@@ -8,10 +9,10 @@ import BasicTable from "../table/Table";
 import { Link } from "react-router-dom";
 
 function Trainings() {
-  const [trainerName, setTrainerName] = useState("");
-  const [specialization, setSpecialization] = useState("");
-  const [fromDate, setFromDate] = useState(dayjs("2026-06-22"));
-  const [toDate, setToDate] = useState(dayjs("2026-06-23"));
+  const dispatch = useDispatch();
+  const { trainerName, specialization, fromDate, toDate } = useSelector(
+    (state) => state.trainings,
+  );
 
   return (
     <div className="trainings-page">
@@ -44,7 +45,9 @@ function Trainings() {
               type="text"
               placeholder="First name"
               value={trainerName}
-              onChange={(e) => setTrainerName(e.target.value)}
+              onChange={(e) =>
+                dispatch(setFilters({ trainerName: e.target.value }))
+              }
             />
           </div>
           <div className="textbox trainings-textbox">
@@ -53,16 +56,26 @@ function Trainings() {
               type="text"
               placeholder="First name"
               value={specialization}
-              onChange={(e) => setSpecialization(e.target.value)}
+              onChange={(e) =>
+                dispatch(setFilters({ specialization: e.target.value }))
+              }
             />
           </div>
           <div className="trainings-datepickers">
             <MyDatePicker
               label="From"
-              value={fromDate}
-              onChange={setFromDate}
+              value={dayjs(fromDate)}
+              onChange={(date) =>
+                dispatch(setFilters({ fromDate: date.toISOString() }))
+              }
             />
-            <MyDatePicker label="To" value={toDate} onChange={setToDate} />
+            <MyDatePicker
+              label="To"
+              value={dayjs(toDate)}
+              onChange={(date) =>
+                dispatch(setFilters({ toDate: date.toISOString() }))
+              }
+            />
           </div>
         </div>
         <button className="btn-primary">Search</button>

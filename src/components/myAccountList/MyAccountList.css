@@ -76,6 +76,12 @@
 
 .my-account-edit-btn {
   align-self: flex-start;
+  text-decoration: none;
+}
+
+.my-account-cancel-btn {
+  background-color: transparent;
+  color: gray;
 }
 
 .my-account-profile-actions {

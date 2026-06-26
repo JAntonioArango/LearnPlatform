@@ -1,8 +1,10 @@
 import "./RegistrationTrainer.css";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { setTrainerData } from "../../store/registrationSlice"
 import trainertImage from "../../assets/trainerImage.png";
 import downArrowIcon from "../../assets/downArrowIcon.svg";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const RegistrationTrainer = () => {
   const [firstName, setFirstName] = useState("");
@@ -10,13 +12,13 @@ const RegistrationTrainer = () => {
   const [email, setEmail] = useState("");
   const [specialization, setSpecialization] = useState("");
 
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Trainer Registration:", {
-      firstName,
-      lastName,
-      specialization,
-    });
+    dispatch(setTrainerData({ firstName, lastName, email, specialization}));
+    navigate("/join-us/register-trainer/verification");
   };
 
   return (
@@ -85,14 +87,14 @@ const RegistrationTrainer = () => {
             </div>
           </div>
 
-          <Link
+          <button
             to="/join-us/register-trainer/verification"
             type="submit"
             className="btn-primary"
             style={{ width: "100%" }}
           >
             Submit
-          </Link>
+          </button>
         </form>
       </div>
     </div>

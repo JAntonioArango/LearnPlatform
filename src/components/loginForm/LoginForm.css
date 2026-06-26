@@ -42,13 +42,14 @@
 }
 
 .credentials .input-wrapper input {
-  background: #f3f4f6ff;
+  background: rgb(244, 243, 246);
 }
 
 .credentials .textbox input {
   padding-left: 50px;
   border-style: hidden;
   background: #f3f4f6ff;
+  color: #171a1fff;
 }
 
 .input-icon-left {

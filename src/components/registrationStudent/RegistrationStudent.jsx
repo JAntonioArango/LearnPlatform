@@ -1,8 +1,10 @@
 import "./RegistrationStudent.css";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { setStudentData } from "../../store/registrationSlice"
 import studentImage from "../../assets/studentImage.png";
 import MyDatePicker from "../datePicker/DatePicker";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const RegistrationStudent = () => {
   const [firstName, setFirstName] = useState("");
@@ -11,14 +13,21 @@ const RegistrationStudent = () => {
   const [dateOfBirth, setDateOfBirth] = useState(null);
   const [address, setAddress] = useState("");
 
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Student Registration:", {
-      firstName,
-      lastName,
-      dateOfBirth,
-      address,
-    });
+    dispatch(
+      setStudentData({
+        firstName,
+        lastName,
+        email,
+        dateOfBirth: dateOfBirth ? dateOfBirth.toISOString() : null,
+        address,
+      })
+    );
+    navigate("/join-us/register-student/verification");
   };
 
   return (
@@ -84,14 +93,13 @@ const RegistrationStudent = () => {
             />
           </div>
 
-          <Link
-            to="/join-us/register-student/verification"
+          <button
             type="submit"
             className="btn-primary"
             style={{ width: "100%" }}
           >
             Submit
-          </Link>
+          </button>
         </form>
       </div>
     </div>

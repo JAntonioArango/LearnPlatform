@@ -2,23 +2,16 @@ import "./MyAccountList.css";
 import "../button/Button.css";
 import "../miniProfile/MiniProfile.css";
 import { useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { setProfile } from "../../store/authSlice";
 import { Link } from "react-router-dom";
 import pfpGirl from "../../assets/pfpGirl.jpg";
 
-const initialProfile = {
-  firstName: "Marta",
-  lastName: "Black",
-  userName: "Marta_st",
-  dateOfBirth: "01.01.2001",
-  address: "123 Main Street Boston, MA 02108 United States",
-  email: "marta_12334@gmail.com",
-  active: true,
-};
-
 function MyAccount() {
+  const dispatch = useDispatch();
+  const profile = useSelector((state) => state.auth.profile);
   const [editMode, setEditMode] = useState(false);
-  const [profile, setProfile] = useState(initialProfile);
-  const [form, setForm] = useState(initialProfile);
+  const [form, setForm] = useState(profile);
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
@@ -26,6 +19,16 @@ function MyAccount() {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+  }
+
+  function handleSave() {
+    dispatch(setProfile(form));
+    setEditMode(false);
+  }
+
+  function handleCancel() {
+    setForm(profile);
+    setEditMode(false);
   }
 
   return (
@@ -65,7 +68,10 @@ function MyAccount() {
           <div className="my-account-profile-actions">
             <button
               className="btn-primary my-account-edit-btn"
-              onClick={() => setEditMode(true)}
+              onClick={() => {
+                setForm(profile);
+                setEditMode(true);
+              }}
             >
               Edit profile
             </button>
@@ -146,6 +152,17 @@ function MyAccount() {
                 aria-label="Toggle active"
               />
             </div>
+
+            <div className="my-account-active-row">
+              <button className="btn-important my-account-cancel-btn" onClick={handleCancel}>
+                Cancel
+              </button>
+              <button className="btn-primary my-account-edit-btn" onClick={handleSave}>
+                Save changes
+              </button>
+
+            </div>
+
           </div>
         )}
       </div>

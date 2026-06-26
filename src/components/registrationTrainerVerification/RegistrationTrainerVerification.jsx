@@ -1,21 +1,16 @@
 import "./RegistrationTrainerVerification.css";
-import { useState } from "react";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import trainertImage from "../../assets/trainerImage.png";
 import downArrowIcon from "../../assets/downArrowIcon.svg";
 
 const RegistrationTrainerVerification = () => {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [specialization, setSpecialization] = useState("");
+  const trainer = useSelector((state) => state.registration.trainer);
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Trainer Registration:", {
-      firstName,
-      lastName,
-      specialization,
-    });
+    navigate("/registration-confirmation", { state: { role: "trainer" } });
   };
 
   return (
@@ -31,44 +26,26 @@ const RegistrationTrainerVerification = () => {
         <form className="registration-form" onSubmit={handleSubmit}>
           <div className="textbox-verification">
             <label className="label">First Name</label>
-            <input
-              type="text"
-              placeholder="Text..."
-              value={firstName}
-              onChange={(e) => setFirstName(e.target.value)}
-              required
-            />
+            <input type="text" value={trainer.firstName} readOnly />
           </div>
 
           <div className="textbox-verification">
             <label className="label">Last Name</label>
-            <input
-              type="text"
-              placeholder="Input text"
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-              required
-            />
+            <input type="text" value={trainer.lastName} readOnly />
           </div>
 
           <div className="textbox-verification">
             <label className="label">Email</label>
-            <input
-              type="email"
-              placeholder="Input text"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+            <input type="email" value={trainer.email} readOnly />
           </div>
 
           <div className="dropdown-verification">
             <label className="label">Specialization</label>
             <div className="dropdown-button">
               <select
-                value={specialization}
-                onChange={(e) => setSpecialization(e.target.value)}
-                required
+                value={trainer.specialization}
+                onChange={() => {}}
+                disabled
               >
                 <option value="">Please select</option>
                 <option value="math">Mathematics</option>

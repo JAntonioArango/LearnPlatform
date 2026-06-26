@@ -14,6 +14,7 @@ import RegistrationStudentPage from "./pages/RegistrationStudentPage";
 import RegistrationTrainerPage from "./pages/RegistrationTrainerPage";
 import RegistrationStudentVerificationPage from "./pages/RegistrationStudentVerificationPage";
 import RegistrationTrainerVerificationPage from "./pages/RegistrationTrainerVerificationPage";
+import RegistrationConfirmationPage from "./pages/RegistrationConfirmationPage";
 import TrainingPage from "./pages/TrainingPage";
 import SecurityPage from "./pages/SecurityPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -47,6 +48,7 @@ function App() {
             path="/join-us/register-trainer/verification"
             element={<RegistrationTrainerVerificationPage />}
           />
+          <Route path="/registration-confirmation" element={<RegistrationConfirmationPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
