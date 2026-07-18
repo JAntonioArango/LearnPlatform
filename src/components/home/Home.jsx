@@ -1,5 +1,5 @@
 import "./Home.css";
-import homeImage from "../../assets/homeImage.png";
+import myVideo from "../../assets/Study_video.mp4";
 import homeBakground from "../../assets/homeBackground.png";
 import { Link } from "react-router-dom";
 
@@ -12,7 +12,10 @@ function Home() {
         the vast ocean of knowledge and empower yourself with the tools for a
         successful tomorrow. Happy learning!
       </p>
-      <img src={homeImage} alt="Home Image" className="home-image" />
+
+      <video  className="home-video" autoPlay loop muted>
+        <source src={myVideo} type="video/mp4" />
+      </video>
 
       <section
         className="home-join-section"

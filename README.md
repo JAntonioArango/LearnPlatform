@@ -1,64 +1,78 @@
-# Learn App
+# <span style="color: #4169E1;">Learn Platform</span>
 
-A React learning project built with Vite for the Task#1 of React Specialization
+![React](https://img.shields.io/badge/React-19-blue)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF)
+![MUI](https://img.shields.io/badge/MUI-v9-007FFF)
+![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-2.12-764ABC)
+![React Router](https://img.shields.io/badge/React%20Router-v7-CA4245)
+![Express](https://img.shields.io/badge/Express-4-000000)
+![Jest](https://img.shields.io/badge/Jest-30-C21325)
 
-## Stack
+A React + Vite training platform connecting students and trainers, with an Express backend for auth and account management.
 
-- React 19 + Vite
-- Material UI (MUI v9)
-- Redux Toolkit
-- React Router DOM v7
-- Express (backend API)
-- Jest + React Testing Library
+## <span style="color: #2E8B57;">Overview</span>
 
----
+This app lets students and trainers register, log in, and manage their accounts, while trainers can create and manage trainings. <br>
+The backend is a lightweight Express API secured with JWT, storing data **in-memory** (no database).
 
-## Getting started
+## <span style="color: #2E8B57;">Features</span>
+
+- **Authentication**: JWT-based login/logout with persisted session
+- **Registration Flows**: Separate multi-step signup for students and trainers, with verification and confirmation steps
+- **Account Management**: Edit profile, change password, delete account
+- **Trainings**: List, view, and add trainings (trainer-side)
+- **Protected Routes**: Account/trainings pages gated behind auth
+- **Notifications**: Toast messages via `react-toastify`
+- **Responsive UI**: Built with Material UI (MUI v9)
+- **Testing**: Jest + React Testing Library with enforced coverage thresholds
+- **Git Hooks**: Husky pre-push hook runs the test suite
+
+## <span style="color: #2E8B57;">Technology Stack</span>
+
+- **<span style="color: #4169E1;">React 19 + Vite</span>**
+- **<span style="color: #4169E1;">Material UI (MUI v9)</span>**
+- **<span style="color: #4169E1;">Redux Toolkit</span>**
+- **<span style="color: #4169E1;">React Router DOM v7</span>**
+- **<span style="color: #4169E1;">Express + JWT</span>**
+- **<span style="color: #4169E1;">Jest + React Testing Library</span>**
+- **<span style="color: #4169E1;">Husky</span>**
+
+## <span style="color: #2E8B57;">API Endpoints</span>
+
+### Base URL: `/api` (proxied to `http://localhost:4000` in dev)
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|--------------|
+| POST | `/api/users` | No | Register a new user |
+| POST | `/api/login` | No | Log in, returns `{ token, user }` |
+| PUT | `/api/users/:username/password` | JWT | Change password |
+| PUT | `/api/users/:username` | JWT | Update profile fields |
+| DELETE | `/api/users/:username` | JWT | Delete account |
+
+> Data is stored in an in-memory `Map` and resets whenever the server restarts.
+
+## <span style="color: #2E8B57;">Getting Started</span>
 
 ### 1. Install frontend dependencies
-
 ```bash
 npm install
 ```
+> Husky git hooks are installed automatically via the `prepare` script.
 
-> Husky git hooks are installed automatically as part of `npm install` via the `prepare` script.
-
-### 2. Install server dependencies
-
-The backend has its own `package.json` and must be installed separately:
-
+### 2. Install backend dependencies
 ```bash
 cd server
 npm install
 ```
 
----
-
-## Running the app
-
-### Start the backend server
-
+### 3. Run the app
 ```bash
-npm run server
+npm run server   # Express API on http://localhost:4000
+npm run dev       # Vite dev server on http://localhost:3000
 ```
+`/api/*` requests from the frontend are proxied to the backend automatically.
 
-The Express server starts on **http://localhost:4000**. It exposes a REST API under `/api` and accepts requests from the Vite dev server (CORS is pre-configured for `http://localhost:3000`).
-
-> Data is stored in-memory — it resets every time the server restarts (no database).
-
-### Start the frontend (dev mode)
-
-In a separate terminal, from the project root:
-
-```bash
-npm run dev
-```
-
-The React app opens automatically at **http://localhost:3000**. All `/api/*` requests are proxied to the backend at port 4000 via the Vite dev proxy.
-
----
-
-## Available scripts
+## <span style="color: #2E8B57;">Available Scripts</span>
 
 | Script | Description |
 |--------|-------------|
@@ -71,56 +85,28 @@ The React app opens automatically at **http://localhost:3000**. All `/api/*` req
 | `npm test` | Run all Jest tests |
 | `npm run test:coverage` | Run tests and generate a coverage report |
 
----
+## <span style="color: #2E8B57;">Testing</span>
 
-## Tests
-
-Tests are written with **Jest** and **React Testing Library**.
+Tests are written with **Jest** and **React Testing Library**, living in `src/__tests__/` and mirroring `src/` (components, pages, services, store).
 
 ```bash
 npm test
+npm run test:coverage   # report at coverage/lcov-report/index.html
 ```
 
-Test files live in `src/__tests__/` and mirror the structure of `src/`:
-
-```
-src/__tests__/
-├── App.test.jsx
-├── components/   # one test file per component
-├── pages/        # one test file per page
-├── services/
-└── store/        # tests for each Redux slice
-```
-
-### Coverage
-
-```bash
-npm run test:coverage
-```
-
-The coverage report is written to the `coverage/` directory. An HTML version can be opened at `coverage/lcov-report/index.html`.
-
-Coverage is collected from all files in `src/**/*.{js,jsx}`, excluding `src/main.jsx` and mock files.
-
-The following **minimum thresholds** are enforced — the command exits with an error if any are not met:
+**Minimum coverage thresholds** (build fails if not met):
 
 | Metric | Threshold |
 |--------|-----------|
-| Branches | 50% |
-| Functions | 50% |
-| Lines | 50% |
-| Statements | 50% |
+| Branches / Functions / Lines / Statements | 50% |
 
----
+## <span style="color: #2E8B57;">Husky — Pre-push Hook</span>
 
-## Husky — pre-push hook
+A `pre-push` hook (`.husky/pre-push`) runs the full test suite before every `git push`, blocking pushes if any test fails. It's installed automatically via `npm install`.
 
-[Husky](https://typicode.github.io/husky/) is configured with a `pre-push` hook that automatically runs the full test suite before every `git push`:
+## <span style="color: #2E8B57;">Development Notes</span>
 
-```
-.husky/pre-push  →  npm test
-```
-
-If any test fails, the push is **blocked** until the tests are fixed. This prevents broken code from being pushed to the repository.
-
-The hook is installed automatically when you run `npm install` (via the `prepare` script in `package.json`).
+- Backend uses **in-memory storage** — all registered users are lost on server restart
+- JWT secret/expiry are hardcoded in `server/config.js` (dev-only; move to env vars for production)
+- No `.env` file is currently used in this project
+- CORS is pre-configured for `http://localhost:3000`
