@@ -3,7 +3,8 @@ module.exports = {
   setupFiles: ["./jest.setup.js"],
   moduleNameMapper: {
     "\\.(css|less|scss)$": "identity-obj-proxy",
-    "\\.(png|jpg|jpeg|gif|svg)$": "<rootDir>/src/__mocks__/fileMock.js",
+    "\\.(png|jpg|jpeg|gif|svg|mp4|webm|ogg|mp3|wav)$":
+      "<rootDir>/src/__mocks__/fileMock.js",
   },
   collectCoverageFrom: [
     "src/**/*.{js,jsx}",
