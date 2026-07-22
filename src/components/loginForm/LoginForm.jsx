@@ -8,6 +8,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "../../store/authSlice";
 import { useNavigate } from "react-router-dom";
 
+// Google's official test key always passes and works on any domain. Only for testing
+const RECAPTCHA_TEST_KEY = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
+const RECAPTCHA_SITE_KEY =
+  import.meta.env.VITE_RECAPTCHA_SITE_KEY || RECAPTCHA_TEST_KEY;
+
 function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -101,8 +106,7 @@ function LoginForm() {
             <ReCAPTCHA
               ref={captchaRef}
               size="normal"
-              /* Hardcoded site key for development purposes only */
-              sitekey="6LfFThYtAAAAAGsNNoboaRimvCJgB3Dl93tDid91"
+              sitekey={RECAPTCHA_SITE_KEY}
               onChange={(token) => setCaptchaToken(token)}
               onExpired={() => setCaptchaToken(null)}
             />
