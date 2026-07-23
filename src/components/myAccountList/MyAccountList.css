@@ -9,9 +9,11 @@
 .my-account-top {
   text-align: left;
   display: flex;
+  flex-wrap: wrap;
   gap: 48px;
   padding: 32px 48px;
   align-items: flex-start;
+  box-sizing: border-box;
 }
 
 .my-account-view,
@@ -19,6 +21,8 @@
   display: flex;
   flex-direction: column;
   width: 648px;
+  max-width: 100%;
+  flex: 1 1 320px;
 }
 
 .my-account-title {
@@ -93,22 +97,9 @@
 .my-account-trainings-section {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  width: 100%;
-  padding: 40px 48px;
-  border-top: 1px solid #dee1e6ff;
-  box-sizing: border-box;
-  gap: 16px;
-}
-
-.my-account-trainings-section {
-  display: flex;
-  flex-direction: column;
   align-items: center;
   text-align: center;
   margin-top: 40px;
-  padding: 32px 0;
   width: 100%;
   padding: 40px 48px;
   border-top: 1px solid #dee1e6ff;
@@ -193,4 +184,20 @@
   background: #f3f4f6ff;
   border-color: #f3f4f6ff;
   color: #171a1f1c;
+}
+
+@media (max-width: 600px) {
+  .my-account-top {
+    padding: 24px 20px;
+    gap: 24px;
+  }
+
+  .my-account-trainings-section {
+    padding: 32px 20px;
+  }
+
+  .my-account-photo-row,
+  .my-account-upload-row {
+    flex-wrap: wrap;
+  }
 }

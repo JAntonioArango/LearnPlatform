@@ -33,3 +33,10 @@
   font-size: 14px;
   color: #171a1fff;
 }
+
+@media (max-width: 600px) {
+  .breadcrumb {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+  }
+}

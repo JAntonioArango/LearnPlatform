@@ -23,23 +23,27 @@
 
 .add-training-body {
   display: flex;
+  flex-wrap: wrap;
   gap: 64px;
   padding: 0 48px 32px;
   align-items: flex-start;
   text-align: left;
+  box-sizing: border-box;
 }
 
 .add-training-left {
-  flex: 1;
+  flex: 1 1 280px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
 .add-training-right {
-  flex: 1;
+  flex: 1 1 280px;
   display: flex;
   flex-direction: column;
   width: 320px;
+  max-width: 100%;
   flex-shrink: 0;
   padding-top: 40px;
 }
@@ -272,6 +276,31 @@
 }
 
 .add-training-cancel:hover {
-  color: #171a1f;
+  color: #171a1fff;
   text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .add-training-header {
+    padding: 20px 20px 0;
+  }
+
+  .add-training-title {
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+
+  .add-training-body {
+    gap: 32px;
+    padding: 0 20px 24px;
+  }
+
+  .add-training-right {
+    width: 100%;
+    padding-top: 8px;
+  }
+
+  .add-training-footer {
+    padding: 20px 20px 32px;
+  }
 }

@@ -11,6 +11,10 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: 560px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  box-sizing: border-box;
   background: #ffffffff;
   border-radius: 12px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
@@ -64,4 +68,21 @@
   width: 81px;
   background-color: transparent;
   color: #9095a1ff;
+}
+
+@media (max-width: 600px) {
+  .modal-box {
+    max-width: calc(100vw - 24px);
+    padding: 24px;
+  }
+
+  .modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .modal-actions .btn-important,
+  .modal-actions .btn-secondary {
+    width: auto;
+    flex: 1;
+  }
 }

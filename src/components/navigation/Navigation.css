@@ -38,3 +38,9 @@
 .mobile-nav a:hover {
   background: #f3f4f6ff;
 }
+
+@media (max-width: 600px) {
+  .header-nav {
+    display: none;
+  }
+}

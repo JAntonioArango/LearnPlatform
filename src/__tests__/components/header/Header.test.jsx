@@ -40,7 +40,7 @@ describe("HeaderBar component", () => {
         <HeaderBar />
       </MemoryRouter>
     );
-    const hamburger = screen.getByText("⋯");
+    const hamburger = screen.getByLabelText("Open menu");
     fireEvent.click(hamburger);
     expect(screen.getByText("John_12")).toBeTruthy();
     expect(screen.getByText("John_12@gmail.com")).toBeTruthy();
@@ -52,7 +52,7 @@ describe("HeaderBar component", () => {
         <HeaderBar />
       </MemoryRouter>
     );
-    const hamburger = screen.getByText("⋯");
+    const hamburger = screen.getByLabelText("Open menu");
     fireEvent.click(hamburger);
     expect(screen.getByText("John_12")).toBeTruthy();
 

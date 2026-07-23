@@ -3,6 +3,7 @@
 .registration-container {
   padding: 40px 48px;
   background: #ffffffff;
+  box-sizing: border-box;
 }
 
 .registration-title {
@@ -22,6 +23,7 @@
 
 .registration-body {
   display: flex;
+  flex-wrap: wrap;
   gap: 48px;
   align-items: flex-start;
   text-align: left;
@@ -30,11 +32,14 @@
 .registration-form {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 1 1 280px;
+  min-width: 0;
 }
 
 .registration-image {
   width: 40%;
+  flex: 1 1 240px;
+  max-width: 40%;
   flex-shrink: 0;
   border-radius: 12px;
   overflow: hidden;
@@ -139,7 +144,28 @@
 }
 
 @media (max-width: 600px) {
+  .registration-container {
+    padding: 24px 20px;
+  }
+
+  .registration-title {
+    font-size: 32px;
+  }
+
+  .registration-subtitle {
+    line-height: 28px;
+    margin-bottom: 8px;
+  }
+
   .registration-body {
     width: 100%;
+    flex-direction: column;
+  }
+
+  .registration-image {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    order: -1;
   }
 }

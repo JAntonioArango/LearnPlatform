@@ -135,3 +135,29 @@
 .security-cancel-btn:hover {
   color: #171a1fff;
 }
+
+@media (max-width: 600px) {
+  .security-container {
+    padding: 24px 20px;
+  }
+
+  .security-body {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .security-sidebar {
+    width: 100%;
+  }
+
+  .security-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 24px 20px;
+  }
+
+  .security-actions {
+    flex-wrap: wrap;
+  }
+}

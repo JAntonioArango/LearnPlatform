@@ -2,6 +2,7 @@
 
 .profile-menu {
   width: 256px;
+  max-width: calc(100vw - 24px);
   height: 367px;
   background: #ffffffff;
   border-radius: 6px;

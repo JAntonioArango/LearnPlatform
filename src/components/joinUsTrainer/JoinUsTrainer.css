@@ -47,3 +47,32 @@
   object-fit: cover;
   display: block;
 }
+
+@media (max-width: 600px) {
+  .join-us-card {
+    flex-direction: column;
+    margin-top: 20px;
+    margin-bottom: 16px;
+  }
+
+  .join-us-content {
+    padding: 24px 20px;
+    order: 2;
+  }
+
+  .join-us-content h1 {
+    font-size: 28px;
+  }
+
+  .join-us-content p {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .join-us-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    order: 1;
+  }
+}

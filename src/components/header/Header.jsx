@@ -19,8 +19,14 @@ function HeaderBar() {
   return (
     <>
       <header className="header-container">
-        <button className="header-hamburguer" onClick={() => setMenuOpen(true)}>
-          &#8943;
+        <button
+          className="header-hamburguer"
+          aria-label="Open menu"
+          onClick={() => setMenuOpen(true)}
+        >
+          <span className="hamburger-line" />
+          <span className="hamburger-line" />
+          <span className="hamburger-line" />
         </button>
         <img src={headerImage} alt="Header Image" className="header-image" />
         <h1 className="header-title">learn</h1>
